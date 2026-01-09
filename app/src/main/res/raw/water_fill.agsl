@@ -1,0 +1,15 @@
+uniform float time;
+uniform float fillLevel;
+uniform float2 resolution;
+
+half4 main(in float2 fragCoord) {
+    float2 uv = fragCoord / resolution;
+    float wave = sin((uv.x + time) * 10.0) * 0.02;
+    float waterLevel = 1.0 - fillLevel + wave;
+
+    if (uv.y > waterLevel) {
+        return half4(0.0, 0.55, 0.9, 1.0);
+    } else {
+        return half4(0.0);
+    }
+}
